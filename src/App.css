@@ -1,0 +1,235 @@
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Sawarabi+Mincho&display=swap');
+
+:root{
+  --bg:#fffaf6;            /* soft paper */
+  --card:#ffffff;
+  --accent:#2b3a67;        /* indigo/ink */
+  --accent-2:#d45d79;      /* sakura pink */
+  --muted:#6b7280;
+  --shadow: 0 8px 24px rgba(43,58,103,0.08);
+  --glass: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.95));
+  --radius: 16px;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--accent);
+  font-family: 'Noto Sans JP', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Hero */
+.hero{
+  padding:36px 20px 6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-bottom: 1px solid rgba(43,58,103,0.04);
+}
+/* page inner wrapper — centers header + main content */
+.page-inner {
+  max-width: 1100px;     /* constrain page width */
+  margin: 0 auto;        /* center horizontally */
+  padding: 0 18px;       /* side padding on small screens */
+}
+
+/* Hero: keep the title centered within the same page width */
+.hero-inner {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+.title{
+  margin:0;
+  font-size:42px;
+  font-weight:700;
+  letter-spacing:-1px;
+}
+.accent{
+  color:var(--accent-2);
+  font-weight:800;
+}
+
+/* small jelly badge */
+.badge{
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:linear-gradient(180deg, #f7f3ff, #fef6fb);
+  box-shadow: 0 6px 18px rgba(212,93,121,0.12);
+}
+.badge-ico{ width:34px; height:34px; fill:var(--accent); opacity:0.9 }
+
+/* Main container: two-card layout centered on page */
+.container {
+  width: 100%;
+  max-width: 1100px;     /* same width as page-inner / hero-inner */
+  margin: 24px auto 48px;/* center horizontally and give vertical spacing */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 0 18px;
+}
+
+/* Mobile: stack and stay centered */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 0 12px;
+  }
+}
+
+
+
+
+
+/* Card */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:20px;
+  border:1px solid rgba(43,58,103,0.04);
+}
+
+/* Input card */
+.label{
+  display:block;
+  color:var(--muted);
+  margin-bottom:8px;
+  font-size:14px;
+}
+.input-area{
+  width:100%;
+  min-height:120px;
+  resize:vertical;
+  border-radius:10px;
+  padding:12px 14px;
+  border:1px dashed rgba(43,58,103,0.07);
+  font-size:15px;
+  font-family: inherit;
+  background: linear-gradient(180deg,#fff,#fff);
+  outline:none;
+}
+.input-area:focus{
+  box-shadow:0 6px 20px rgba(43,58,103,0.06);
+  border-color: rgba(43,58,103,0.12);
+}
+
+/* Controls row */
+.controls{
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  justify-content:space-between;
+}
+
+/* Button */
+.btn{
+  border:0;
+  cursor:pointer;
+  padding:10px 18px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:15px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.translate-btn{
+  position:relative;
+  overflow:visible;
+  color:white;
+  background:linear-gradient(90deg,var(--accent),#2e4a9a);
+  box-shadow: 0 8px 22px rgba(43,58,103,0.14);
+  padding:12px 22px;
+}
+.translate-btn .btn-arc{
+  position:absolute;
+  left:-18px;
+  top:0;
+  bottom:0;
+  width:8px;
+  background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.18), rgba(0,0,0,0));
+  transform:skewX(-10deg);
+  border-top-left-radius:10px;
+  border-bottom-left-radius:10px;
+}
+.translate-btn.loading{
+  opacity:0.9;
+  transform:translateY(0);
+}
+
+/* Toggle */
+.toggle{ display:inline-flex; gap:8px; align-items:center; color:var(--muted); font-size:14px }
+.toggle input{ width:16px; height:16px }
+
+/* Result card */
+.result-heading{ margin:0 0 12px 0; font-size:20px; color:var(--accent) }
+
+.translation-block{ display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px 6px; min-height:96px }
+.japanese{
+  font-family: 'Sawarabi Mincho', 'Noto Sans JP', serif;
+  font-size:22px;
+  color:var(--accent);
+  margin:0;
+  letter-spacing:0.6px;
+  text-align:center;
+}
+.pronunciation-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:6px;
+}
+.pronunciation{
+  margin:0;
+  color: #7a7a7a;
+  font-size:15px;
+  font-style:italic;
+  text-align:center;
+}
+
+/* Copy button */
+.copy-btn{
+  background:transparent;
+  border:1px solid rgba(43,58,103,0.06);
+  padding:6px 8px;
+  border-radius:8px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:var(--accent);
+  font-size:13px;
+}
+.copy-btn:hover{ transform:translateY(-1px); box-shadow:0 6px 14px rgba(43,58,103,0.06) }
+
+/* Footer */
+.footer{ text-align:center; padding:20px 8px 48px; color:var(--muted) }
+.jp-serif{ font-family:'Sawarabi Mincho',serif; font-size:20px; color:var(--accent-2); margin-right:8px }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
